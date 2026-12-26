@@ -1,0 +1,27 @@
+<svg width="200" height="154" viewBox="0 0 200 154" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="orb" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ff7a1638"/><stop offset="1" stop-color="#fb71072b" stop-opacity=".25"/></linearGradient>
+    <linearGradient id="sheet" x1=".2" y1="0" x2=".72" y2="1"><stop stop-color="#fff"/><stop offset=".55" stop-color="#fff8ee"/><stop offset="1" stop-color="#ffe6c7"/></linearGradient>
+    <linearGradient id="lead"><stop stop-color="#ffad38"/><stop offset=".47" stop-color="#ff7900"/><stop offset="1" stop-color="#d14306"/></linearGradient>
+    <linearGradient id="metal"><stop stop-color="#ccc4bc"/><stop offset=".32" stop-color="#fff"/><stop offset="1" stop-color="#aa9886"/></linearGradient>
+    <filter id="drop" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#c44700" flood-opacity=".2"/></filter>
+  </defs>
+  <circle cx="99" cy="77" r="65" fill="url(#orb)"/>
+  <path d="M48 54C-35 118 144 119 181 72Q197 52 156 49" stroke="#d37a36" stroke-dasharray="3 4" stroke-linecap="round"/>
+  <path fill="#ff8d2e" d="M42 26q1 9 9 10-8 1-9 10-1-9-9-10 8-1 9-10M168 91q1 8 8 9-7 1-8 9-1-8-8-9 7-1 8-9"/>
+  <circle cx="153" cy="31" r="3.5" fill="#ffa764"/><circle cx="43" cy="109" r="3" fill="#ffa65c"/>
+  <g transform="rotate(-9 98 80)" filter="url(#drop)">
+    <rect x="58" y="30" width="74" height="94" rx="9" fill="#f1984d"/>
+    <path d="M58 37a9 9 0 019-9h42l23 23v62a9 9 0 01-9 9H67a9 9 0 01-9-9z" stroke="#ffb779" fill="url(#sheet)"/>
+    <path d="M109 28v15a8 8 0 008 8h15" fill="#ffbc7d"/>
+    <path d="M73 52h19m-19 14h43M73 79h36M73 92h22" stroke="#eca666" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(144 46) rotate(38)" filter="url(#drop)">
+    <rect x="-8" width="16" height="66" rx="5" fill="url(#lead)"/>
+    <path fill="url(#lead)" d="M-8 50H8v17H-8z"/>
+    <path fill="#fff9e2" opacity=".36" d="M-5 15h3v51h-3z"/>
+    <path fill="url(#metal)" d="M-8 9H8v6H-8z"/>
+    <path d="M-8 67Q-6 64-4 67Q-1 64 2 67Q5 64 8 67L1 82Q0 84-1 82z" fill="#ffdcba"/>
+    <path d="M-3 77H3L1 82Q0 84-1 82z" fill="#321d12"/>
+  </g>
+</svg>

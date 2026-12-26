@@ -1,29 +1,98 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Geek Squad Notes Hub</title>
-  <link rel="stylesheet" href="styles.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Service notes · SquadNotes</title>
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="notes.js"></script>
+  <script defer src="emails.js"></script>
+  <script defer src="forms.js"></script>
+  <script defer src="app.js"></script>
 </head>
 <body>
-  <header class="wrap">
-    <h1>Geek Squad Notes Hub</h1>
-    <p class="sub">
-      Feedback or suggestions?
-      <a href="mailto:gavin.couch@bestbuy.com">gavin.couch@bestbuy.com</a>
-    </p>
+  <header>
+    <div class="wrap topbar">
+      <a class="brand" href="#notes"><img alt="" width="37" height="37" src="assets/mark.svg">SquadNotes</a>
+      <nav aria-label="Workspace">
+        <a href="#notes"><i data-icon="notebook-text"></i>Notes</a>
+        <a href="#emails"><i data-icon="mail"></i>Emails</a>
+        <a href="#history"><i data-icon="history"></i>History</a>
+      </nav>
+      <div class="account">
+        <button id="theme" class="icon-button" aria-label="Switch to light mode"><i data-icon="sun"></i></button>
+        <button id="profile" aria-haspopup="dialog" aria-label="Agent profile">
+          <span id="avatar"></span><span id="agentLabel">Agent</span><i data-icon="chevron-down"></i>
+        </button>
+      </div>
+    </div>
   </header>
-
   <main class="wrap">
-    <section class="home-center">
-      <a class="pill-btn" href="notes.html">Customer Summary Notes</a>
-      <a class="pill-btn" href="emails.html">Emails</a>
-    </section>
+    <noscript>Enable JavaScript in your browser to use SquadNotes.</noscript>
+    <div class="page-title">
+      <h1>Service notes</h1>
+      <button id="reset" class="secondary"><i data-icon="rotate-ccw"></i>Reset form</button>
+      <button id="clearHistory" hidden class="secondary"><i data-icon="trash-2"></i>Clear history</button>
+    </div>
+    <div id="workspace">
+      <form autocomplete="off" id="notesForm"></form>
+      <form autocomplete="off" id="emailsForm" hidden></form>
+      <aside aria-labelledby="previewTitle" id="preview" class="panel">
+        <div class="section-head">
+          <h2><i data-icon="file-text"></i><span id="previewTitle">Note preview</span></h2>
+          <span class="live">Live</span>
+        </div>
+        <div id="subjectRow" hidden>
+          <div><span class="field-label">Subject</span><div id="subject"></div></div>
+          <button class="icon-button" id="copySubject" aria-label="Copy subject" title="Copy subject"><i data-icon="copy"></i></button>
+        </div>
+        <div class="paper">
+          <div id="empty">
+            <img src="assets/blank.svg" alt="">
+            <strong>Your note will appear here</strong>
+            <span>Select a service to get started.</span>
+          </div>
+          <div id="output" tabindex="0" hidden></div>
+          <div class="metrics">
+            <span id="count"></span>
+            <button id="edit"><i data-icon="pencil"></i>Edit</button>
+          </div>
+        </div>
+        <div class="signature">
+          <label id="signatureLabel" for="signature">Agent initials</label>
+          <input id="signature" autocomplete="off">
+        </div>
+        <div id="error" role="alert" hidden></div>
+        <button class="primary" id="copy"><i data-icon="copy"></i><span>Copy note</span></button>
+      </aside>
+      <button id="jump" class="primary"><i data-icon="file-text"></i><span>View note</span><i data-icon="arrow-down"></i></button>
+    </div>
+    <section id="history" hidden></section>
   </main>
-
-  <footer class="wrap foot">
-    <small>Runs fully in your browser. No data is sent anywhere.</small>
-  </footer>
+  <dialog id="profileDialog" aria-labelledby="profileHeading">
+    <form method="dialog" autocomplete="off">
+      <div class="section-head">
+        <h2 id="profileHeading">Agent profile</h2>
+        <button type="button" data-close class="icon-button" aria-label="Close"><i data-icon="x"></i></button>
+      </div>
+      <label>Email signature<input id="agentName" maxlength="60" placeholder="Your name"></label>
+      <label>Agent initials<input id="initials" maxlength="6" placeholder="Your initials"></label>
+      <p class="muted">Your name and initials are saved in this browser. Clear both fields to remove them.</p>
+      <button class="primary">Save profile</button>
+    </form>
+  </dialog>
+  <dialog id="editor" aria-labelledby="editorHeading">
+    <div class="section-head">
+      <h2 id="editorHeading">Edit note</h2>
+      <button data-close class="icon-button" aria-label="Close"><i data-icon="x"></i></button>
+    </div>
+    <label id="subjectEditor" hidden>Subject<input id="editSubject"></label>
+    <textarea id="editBody" aria-label="Message" rows="10"></textarea>
+    <p class="muted" id="editHint"></p>
+    <button id="applyEdits" class="primary">Apply changes</button>
+  </dialog>
+  <div id="toast" role="status" hidden><span></span><button hidden>Undo</button></div>
 </body>
 </html>

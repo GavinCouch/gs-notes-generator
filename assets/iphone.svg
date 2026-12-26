@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 92">
+  <defs>
+    <radialGradient id="shade">
+      <stop stop-color="#1c1411" stop-opacity=".3"/>
+      <stop offset="1" stop-color="#1c1411" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="case" x2=".87" y2="1">
+      <stop stop-color="#ffefd9"/>
+      <stop offset=".36" stop-color="#ffd5b2"/>
+      <stop offset=".74" stop-color="#f1af8f"/>
+      <stop offset="1" stop-color="#ffdbc3"/>
+    </linearGradient>
+    <linearGradient id="edge" x2="0" y2="1">
+      <stop stop-color="#b28e76"/>
+      <stop offset=".12" stop-color="#e1b698"/>
+      <stop offset=".39" stop-color="#915f44"/>
+      <stop offset=".81" stop-color="#ffdab4"/>
+      <stop offset="1" stop-color="#a96847"/>
+    </linearGradient>
+    <linearGradient id="sun" x2=".36" y2="1">
+      <stop stop-color="#ff9c31"/>
+      <stop offset=".47" stop-color="#ffeb66"/>
+      <stop offset="1" stop-color="#ff8521"/>
+    </linearGradient>
+    <linearGradient id="horizon" x1=".85" x2=".1" y2="1">
+      <stop stop-color="#ffa50d"/>
+      <stop offset=".49" stop-color="#ff5d05"/>
+      <stop offset="1" stop-color="#ff3721"/>
+    </linearGradient>
+    <radialGradient id="orb" cx=".9" cy="1" r="1.02">
+      <stop stop-color="#881f03"/>
+      <stop offset=".54" stop-color="#bd2a0c"/>
+      <stop offset=".86" stop-color="#ff4515"/>
+      <stop offset="1" stop-color="#ffac46"/>
+    </radialGradient>
+    <clipPath id="screen">
+      <rect x="64.7" y="6.7" width="36.6" height="77.6" rx="6.6"/>
+    </clipPath>
+    <g id="camera">
+      <circle r="4.6" fill="#966754"/>
+      <circle r="4.25" stroke="#f8e6cb" stroke-width=".6" fill="#161520"/>
+      <circle r="2.85" stroke="#464557" stroke-width=".35" fill="#282839"/>
+      <circle r="1.95" fill="#0a0a19"/>
+      <circle cx=".7" cy="-.5" r=".7" fill="#515a9d"/>
+      <circle cx="-.9" cy=".4" r=".5" fill="#3a4672"/>
+    </g>
+  </defs>
+  <ellipse cx="70" cy="86" rx="45" ry="5.1" fill="url(#shade)"/>
+  <rect x="36" y="5" width="40" height="81" rx="8.4" fill="url(#case)" stroke="url(#edge)" stroke-width="1.3"/>
+  <rect x="34.7" y="26" width="1.6" height="11" rx=".8" fill="#a67359"/>
+  <rect x="38" y="7.5" width="22.8" height="22.8" rx="6.25" fill="#f7ba97" stroke="#edaf88" stroke-width=".8"/>
+  <use href="#camera" x="44.3" y="13.6"/>
+  <use href="#camera" x="44.3" y="24"/>
+  <use href="#camera" x="54.2" y="18.8"/>
+  <circle cx="54.2" cy="11.4" r="2.1" fill="#fff4db"/>
+  <circle cx="54.2" cy="26.5" r="2.1" fill="#4c3d39"/>
+  <path d="M61.6 16v4m0 4v6m0 3v6M104.4 26v11" stroke="#95684d" stroke-width="1.4" stroke-linecap="round"/>
+  <rect x="62.4" y="4.3" width="41.2" height="82.4" rx="8.8" fill="#13121a" stroke="url(#edge)" stroke-width="1"/>
+  <g clip-path="url(#screen)">
+    <path fill="url(#sun)" d="M64 6h38v79H64z"/>
+    <path fill="url(#horizon)" d="M64 63C68 29 105 29 93 6H102V85H64Z"/>
+    <path fill="url(#orb)" d="M64 66C74 43 91 52 102 30V85H64Z"/>
+    <path fill="url(#horizon)" d="M64 83C78 62 97 77 103 49V86H64Z"/>
+  </g>
+  <rect x="76.5" y="8.5" width="13" height="3.7" rx="1.85" fill="#0e0c15"/>
+  <circle cx="87" cy="10.25" r=".7" fill="#353347"/>
+</svg>

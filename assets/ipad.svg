@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 92">
+  <defs>
+    <radialGradient id="shade">
+      <stop stop-color="#1c1411" stop-opacity=".34"/>
+      <stop offset="1" stop-color="#1c1411" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="edge" x2=".8" y2="1">
+      <stop stop-color="#404553"/>
+      <stop offset=".4" stop-color="#aeb2c5"/>
+      <stop offset=".89" stop-color="#444a58"/>
+      <stop offset="1" stop-color="#747b8a"/>
+    </linearGradient>
+    <linearGradient id="sea" x1=".2" x2=".64" y2=".92">
+      <stop stop-color="#bc4810"/>
+      <stop offset=".54" stop-color="#7a1709"/>
+      <stop offset="1" stop-color="#48190a"/>
+    </linearGradient>
+    <linearGradient id="current" x1=".46" y1="1" x2=".55" y2=".06">
+      <stop stop-color="#ad2105"/>
+      <stop offset=".51" stop-color="#f95101"/>
+      <stop offset=".86" stop-color="#ffa50f"/>
+      <stop offset="1" stop-color="#ffe78c"/>
+    </linearGradient>
+    <linearGradient id="tide" x1=".54" x2=".37" y2="1">
+      <stop stop-color="#692009"/>
+      <stop offset=".4" stop-color="#c93900"/>
+      <stop offset=".65" stop-color="#ff9911"/>
+      <stop offset="1" stop-color="#ffe780"/>
+    </linearGradient>
+    <linearGradient id="foam" x1=".38" x2=".68" y2=".9">
+      <stop stop-color="#e45106"/>
+      <stop offset=".35" stop-color="#ff8d05"/>
+      <stop offset=".77" stop-color="#ffdd53"/>
+      <stop offset="1" stop-color="#fffac6"/>
+    </linearGradient>
+    <clipPath id="screen">
+      <rect x="20.5" y="11.5" width="99" height="68" rx="4.7"/>
+    </clipPath>
+  </defs>
+  <ellipse cx="70" cy="85" rx="63" ry="5" fill="url(#shade)"/>
+  <path d="M15 16v7M24 6h8m2 0h8" stroke="#616775" stroke-width="1.6" stroke-linecap="round"/>
+  <rect x="15.5" y="6.5" width="109" height="78" rx="9" fill="#14151f" stroke="url(#edge)" stroke-width="1.3"/>
+  <g clip-path="url(#screen)">
+    <path fill="url(#sea)" d="M20 11h100v69H20z"/>
+    <path fill="url(#current)" d="M20 27C27 62 57 77 103 38Q52 105 20 62Z"/>
+    <path fill="url(#tide)" d="M52 9C72 52 119 5 73 0H122V19C102 45 54 64 20 32V9Z"/>
+    <path fill="url(#foam)" d="M57 9C59 28 108 25 84 9H120V20C95 35 64 19 20 52V9Z"/>
+    <path fill="url(#current)" d="M18 61C34 25 117 13 120 34V80H20Z"/>
+    <path fill="url(#sea)" d="M24 82C62 37 111 22 120 43V80Z"/>
+    <path fill="url(#tide)" d="M67 81C109 42 92 31 46 66 64 52 105 34 120 46V81Z"/>
+    <path fill="url(#current)" d="M27 80C45 57 75 42 93 42 120 42 75 70 95 81H69C59 68 110 47 87 47 65 47 42 67 38 81Z"/>
+  </g>
+  <circle cx="70" cy="9" r=".9" fill="#303343"/>
+</svg>

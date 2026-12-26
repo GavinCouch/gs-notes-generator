@@ -1,305 +1,92 @@
-/* Emails (V1) */
+// Keep the preview usable as fields are filled in. Only copying needs a complete draft.
+function buildEmail(data) {
+  const line = value => (value ?? "").trim().replace(/\s+/g, " ");
+  const agent = line(data.agent);
+  const customer = line(data.customer);
+  const device = line(data.device) || "device";
+  const closing = data.template === "closing";
+  const paragraphs = [closing ? "Hi team," : customer ? `Hi ${customer},` : "Hello,"];
+  let subject;
+  let error = "";
 
-const $ = (id) => document.getElementById(id);
-const $$ = (sel) => Array.from(document.querySelectorAll(sel));
+  switch (data.template) {
+    case "pickup": {
+      subject = `Your ${device} is ready for pickup`;
+      const reason = data.reason === "late" ? "It was too late to call when we finished the work."
+        : data.reason === "unable" ? "We couldn't reach you by phone." : "";
+      paragraphs.push(
+        [`${subject}.`, reason].filter(Boolean).join(" "),
+        "Please bring a photo ID. To book a pickup time, use the Best Buy app, visit BestBuy.com, or call the number on your service receipt.",
+        "Walk-ins are welcome, but appointments take priority."
+      );
+      break;
+    }
 
-const emailType = $("emailType");
-const araName = $("araName");
+    case "bitlocker":
+      subject = "BitLocker recovery key needed for service";
+      paragraphs.push(
+        `BitLocker is protecting your ${device}. We need you to unlock it before we can continue the repair.`,
+        "On another device, go to https://aka.ms/myrecoverykey and sign in with the Microsoft account you used for setup. For a work or school device, contact your IT team.",
+        "Please visit us in the store to match the key ID on the screen and enter the corresponding 48-digit recovery key. Don't send your key or password by email."
+      );
+      break;
 
-const bitlockerSection = $("bitlockerSection");
-const pickupSection = $("pickupSection");
-const closingSection = $("closingSection");
-const partfailedSection = $("partfailedSection");
+    case "partfailed": {
+      subject = `Replacement part needed for your ${device}`;
+      const part = line(data.part).replace(/[.!?]+$/, "").trim();
+      if (!part) error = "Enter the part that failed.";
+      const component = !part ? "a part" : /^(a|an|the) /i.test(part) ? part : `the ${part}`;
+      paragraphs.push(
+        `Our tests showed that we need to replace ${component} in your ${device} to finish the repair.`,
+        "Please call the number on your service receipt to discuss your options or schedule a return visit."
+      );
+      break;
+    }
 
-const emailOutputSection = $("emailOutputSection");
-const emailSubject = $("emailSubject");
-const emailBody = $("emailBody");
-const emailWarn = $("emailWarn");
-
-const genEmailBtn = $("genEmailBtn");
-const copySubjectBtn = $("copySubjectBtn");
-const copyBodyBtn = $("copyBodyBtn");
-const resetEmailBtn = $("resetEmailBtn");
-
-// Pickup fields
-const pickupNotes = $("pickupNotes");
-
-// Closing fields
-const closingIphoneCount = $("closingIphoneCount");
-const closeCxName = $("closeCxName");
-const closeWorkOrder = $("closeWorkOrder");
-const closeStatus = $("closeStatus");
-const addCloseItemBtn = $("addCloseItemBtn");
-const closeItemsList = $("closeItemsList");
-
-let closingItems = [];
-
-// Part failed fields
-const failedPart = $("failedPart");
-const failedExtra = $("failedExtra");
-
-function setHidden(el, hidden) {
-  el.classList.toggle("hidden", !!hidden);
-}
-
-function getRadio(name) {
-  const el = document.querySelector(`input[name="${name}"]:checked`);
-  return el ? el.value : "";
-}
-
-function sentence(s) {
-  const t = (s || "").trim();
-  if (!t) return "";
-  return /[.!?]$/.test(t) ? t : (t + ".");
-}
-
-function joinLines(lines) {
-  return lines.filter(Boolean).join("\n");
-}
-
-function clearWarn() {
-  emailWarn.classList.add("hidden");
-  emailWarn.textContent = "";
-}
-
-function warn(msg) {
-  emailWarn.textContent = msg;
-  emailWarn.classList.remove("hidden");
-}
-
-function refreshUI() {
-  const t = emailType.value;
-
-  setHidden(bitlockerSection, t !== "bitlocker");
-  setHidden(pickupSection, t !== "pickup");
-  setHidden(closingSection, t !== "closing");
-  setHidden(partfailedSection, t !== "partfailed");
-
-  setHidden(emailOutputSection, t === "");
-}
-
-emailType.addEventListener("change", refreshUI);
-
-// ---------- Closing chips ----------
-function renderClosingChips() {
-  closeItemsList.innerHTML = "";
-  closingItems.forEach((item, idx) => {
-    const chip = document.createElement("span");
-    chip.className = "chip";
-
-    const woPart = item.wo ? ` (WO#${item.wo})` : "";
-    chip.textContent = `${item.name}${woPart} - ${item.status}`;
-
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.textContent = "×";
-    btn.title = "Remove";
-    btn.addEventListener("click", () => {
-      closingItems.splice(idx, 1);
-      renderClosingChips();
-    });
-
-    chip.appendChild(btn);
-    closeItemsList.appendChild(chip);
-  });
-}
-
-addCloseItemBtn.addEventListener("click", () => {
-  const name = (closeCxName.value || "").trim();
-  const wo = (closeWorkOrder.value || "").trim();
-  const status = (closeStatus.value || "").trim();
-  if (!name || !status) return;
-
-  closingItems.push({ name, wo, status });
-
-  closeCxName.value = "";
-  closeWorkOrder.value = "";
-  closeStatus.value = "";
-  renderClosingChips();
-});
-
-// ---------- Template builders ----------
-function buildBitLockerEmail(ara) {
-  const subject = "Action Needed: BitLocker Recovery Key Required";
-  const bodyLines = [
-    `Hi,`,
-    ``,
-    `We are currently working on your device, but it is protected by BitLocker and we need the BitLocker recovery key to continue service.`,
-    ``,
-    `Please reply to this email with your BitLocker recovery key.`,
-    ``,
-    `How to find your BitLocker recovery key (most common method):`,
-    `1) On another device, go to your Microsoft account recovery keys page.`,
-    `2) Sign in with the Microsoft account used on the locked device.`,
-    `3) Locate the matching key and copy it.`,
-    `4) Reply to this email and paste the key.`,
-    ``,
-    `If you need assistance locating the recovery key, you may also visit the store for help.`,
-    ``,
-    `Thank you,`,
-    `${ara}`,
-  ];
-
-  return { subject, body: joinLines(bodyLines) };
-}
-
-function buildPickupEmail(ara) {
-  const reason = getRadio("pickupReason");
-  const reasonLine =
-    reason === "late"
-      ? "We are sending this email because it was too late in the day to call."
-      : "We are sending this email because we were unable to reach you by phone.";
-
-  const extra = (pickupNotes.value || "").trim();
-  const extraLine = extra ? `Additional note: ${extra}` : "";
-
-  const subject = "Your Device Is Ready for Pickup";
-  const bodyLines = [
-    `Hi,`,
-    ``,
-    reasonLine,
-    extraLine,
-    ``,
-    `Your device is ready for pickup.`,
-    ``,
-    `Please schedule a pickup appointment by calling the number on your service receipt or by using the Best Buy website/app.`,
-    `Walk-ins are allowed, but appointments are serviced first.`,
-    ``,
-    `Please bring a photo ID when you come to pick up your device.`,
-    ``,
-    `Thank you,`,
-    `${ara}`,
-  ].filter(line => line !== "");
-
-  return { subject, body: joinLines(bodyLines) };
-}
-
-function buildClosingEmail(ara) {
-  const rawCount = (closingIphoneCount?.value || "").trim();
-  const iphoneCount = rawCount === "" ? "0" : rawCount;
-
-  const subject = "Closing Recap: Overnight Devices";
-
-  const lines = [];
-
-  // Greeting
-  lines.push("Hi team,");
-  lines.push("");
-
-  // iPhone count
-  lines.push(`iPhone repairs: ${iphoneCount}`);
-  lines.push("");
-
-  // Header
-  lines.push("Devices staying overnight:");
-  lines.push("");
-
-  // Customer entries
-  if (closingItems.length === 0) {
-    lines.push("No devices remaining overnight.");
-  } else {
-    closingItems.forEach((item, index) => {
-      const woPart = item.wo ? ` (WO#${item.wo})` : "";
-      lines.push(`${item.name}${woPart} - ${item.status}`);
-
-      // blank line BETWEEN customers
-      if (index !== closingItems.length - 1) {
-        lines.push("");
+    case "closing": {
+      subject = "Closing recap and overnight devices";
+      const rawCount = line(data.count);
+      if (rawCount) {
+        const count = Number(rawCount);
+        if (!/^\d+$/.test(rawCount) || !Number.isSafeInteger(count)) {
+          error = "Enter a whole number of iPhone repairs, zero or higher.";
+        } else {
+          paragraphs.push(`${count} iPhone ${count === 1 ? "repair" : "repairs"} today.`);
+        }
       }
-    });
+
+      const rows = [];
+      for (const [index, item] of (data.items ?? []).entries()) {
+        const name = line(item.name);
+        const rawOrder = line(item.wo);
+        const status = line(item.status);
+        if (!name && !rawOrder && !status) continue;
+        const wo = rawOrder.replace(/^WO(?=\s|#|\d)/i, "").trim().replace(/^#\s*/, "");
+        if ((!name && !wo) || !status) {
+          error ||= `For device ${index + 1}, enter a name or work order and a status.`;
+          continue;
+        }
+        const label = wo ? `WO #${wo}` : "";
+        const who = name && wo ? `${name} (${label})` : name || label;
+        rows.push(`• ${who} — ${status}`);
+      }
+      if (rows.length) {
+        paragraphs.push(`${rows.length} ${rows.length === 1 ? "device" : "devices"} staying overnight\n${rows.join("\n")}`);
+      } else if (!error) {
+        paragraphs.push("No devices are staying overnight.");
+      }
+      break;
+    }
+
+    default:
+      return { subject: "", body: "", error: "Select an email template." };
   }
 
-  // Space before closing
-  lines.push("");
-  lines.push("Thank you,");
-  lines.push("");
-  lines.push(ara);
-
-  return { subject, body: joinLines(lines) };
+  const extra = data.extra?.trim();
+  if (!closing && extra) paragraphs.push(extra);
+  if (agent) paragraphs.push(`Thank you,\n${agent}`);
+  else error ||= "Enter your name to sign the email.";
+  return { subject, body: paragraphs.join("\n\n"), error };
 }
 
-function buildPartFailedEmail(ara) {
-  const part = (failedPart.value || "").trim() || "a component";
-  const extra = (failedExtra.value || "").trim();
-
-  const subject = "Update Needed: Part Failure Identified";
-  const bodyLines = [
-    `Hi,`,
-    ``,
-    `During service, diagnostics indicate ${part} is failing and will need to be replaced to continue the repair.`,
-    extra ? `${extra}` : ``,
-    ``,
-    `Please schedule a revisit appointment by calling the number on your service receipt, or call us back for further details.`,
-    ``,
-    `Thank you,`,
-    `${ara}`,
-  ].filter(Boolean);
-
-  return { subject, body: joinLines(bodyLines) };
-}
-
-// ---------- Generate ----------
-genEmailBtn.addEventListener("click", () => {
-  clearWarn();
-
-  const t = emailType.value;
-  const ara = (araName.value || "").trim();
-  if (!t) return warn("Select an email template.");
-  if (!ara) return warn("ARA name is required.");
-
-  let out;
-  if (t === "bitlocker") out = buildBitLockerEmail(ara);
-  if (t === "pickup") out = buildPickupEmail(ara);
-  if (t === "closing") out = buildClosingEmail(ara);
-  if (t === "partfailed") out = buildPartFailedEmail(ara);
-
-  emailSubject.value = out.subject;
-  emailBody.value = out.body;
-
-  localStorage.setItem("gs_emails_ara", ara);
-});
-
-// ---------- Copy ----------
-async function copyText(text, okMsg) {
-  if (!text) return;
-  try {
-    await navigator.clipboard.writeText(text);
-    warn(okMsg);
-    setTimeout(clearWarn, 1200);
-  } catch {
-    warn("Copy failed. Select the text and copy manually.");
-  }
-}
-
-copySubjectBtn.addEventListener("click", () => copyText(emailSubject.value, "Subject copied."));
-copyBodyBtn.addEventListener("click", () => copyText(emailBody.value, "Body copied."));
-
-// ---------- Reset ----------
-resetEmailBtn.addEventListener("click", () => {
-  clearWarn();
-
-  emailType.value = "";
-  emailSubject.value = "";
-  emailBody.value = "";
-
-  pickupNotes.value = "";
-
-closingItems = [];
-renderClosingChips();
-
-if (closingIphoneCount) closingIphoneCount.value = "";
-closeCxName.value = "";
-closeWorkOrder.value = "";
-closeStatus.value = "";
-
-  failedPart.value = "";
-  failedExtra.value = "";
-
-  refreshUI();
-});
-
-// init
-(function init() {
-  araName.value = localStorage.getItem("gs_emails_ara") || "";
-  refreshUI();
-})();
+if (typeof module !== "undefined") module.exports = { buildEmail };

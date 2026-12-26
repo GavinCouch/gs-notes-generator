@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 92">
+  <defs>
+    <radialGradient id="shade">
+      <stop stop-color="#1c1411" stop-opacity=".36"/>
+      <stop offset="1" stop-color="#1c1411" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="base" x2="0" y2="1">
+      <stop stop-color="#f2f4f9"/>
+      <stop offset=".58" stop-color="#bac1cf"/>
+      <stop offset="1" stop-color="#757c89"/>
+    </linearGradient>
+    <linearGradient id="lip">
+      <stop stop-color="#a8afbd"/>
+      <stop offset=".045" stop-color="#f2f4fa"/>
+      <stop offset=".15" stop-color="#c3cbd9"/>
+      <stop offset=".7" stop-color="#e3e6ee"/>
+      <stop offset=".93" stop-color="#d1d6df"/>
+      <stop offset=".975" stop-color="#f4f7ff"/>
+      <stop offset="1" stop-color="#9ca5b5"/>
+    </linearGradient>
+    <linearGradient id="sky" x1="0" y1="1" x2=".94" y2=".19">
+      <stop stop-color="#d93a15"/>
+      <stop offset=".5" stop-color="#ff6b22"/>
+      <stop offset="1" stop-color="#ffa856"/>
+    </linearGradient>
+    <linearGradient id="ridge" x1="0" y1="1" x2=".86" y2=".14">
+      <stop stop-color="#cb2f07"/>
+      <stop offset=".41" stop-color="#ff581e"/>
+      <stop offset=".66" stop-color="#ff912a"/>
+      <stop offset="1" stop-color="#ffe395"/>
+    </linearGradient>
+    <linearGradient id="ribbon" x1=".55" y1=".9" x2=".29" y2=".18">
+      <stop stop-color="#741008"/>
+      <stop offset=".43" stop-color="#c01804"/>
+      <stop offset=".73" stop-color="#ff7415"/>
+      <stop offset="1" stop-color="#ffd282"/>
+    </linearGradient>
+    <linearGradient id="crest" x1=".08" y1=".86" x2=".75" y2=".29">
+      <stop stop-color="#ff601b"/>
+      <stop offset=".6" stop-color="#9b160b"/>
+      <stop offset=".84" stop-color="#e43c11"/>
+      <stop offset="1" stop-color="#ff8c25"/>
+    </linearGradient>
+    <linearGradient id="wave" x1=".39" y1="1" x2=".55" y2=".21">
+      <stop stop-color="#6b0f0e"/>
+      <stop offset=".62" stop-color="#ff3f06"/>
+      <stop offset="1" stop-color="#ffa145"/>
+    </linearGradient>
+    <clipPath id="screen">
+      <rect x="17" y="10" width="106" height="66" rx="3"/>
+    </clipPath>
+  </defs>
+  <ellipse cx="70" cy="84" rx="70" ry="5.3" fill="url(#shade)"/>
+  <rect x="13.7" y="6.5" width="112.6" height="75" rx="5.4" fill="#131520" stroke="#808796" stroke-width="1.3"/>
+  <g clip-path="url(#screen)">
+    <path fill="url(#sky)" d="M17 10h106v66H17z"/>
+    <path fill="url(#ridge)" d="M16 64C38 58 55 6 82 17 104 26 92 22 124 10V76H16Z"/>
+    <path fill="url(#ribbon)" d="M16 70C61 69 61 22 81 23 94 23 112 57 124 37V76H16Z"/>
+    <path fill="url(#crest)" d="M16 52C61 78 95 50 124 13V77H16Z"/>
+    <path fill="url(#ribbon)" d="M16 41C54 76 89 78 125 29V78H16Z"/>
+    <path fill="url(#wave)" d="M15 30C54 50 52 101 126 42V77H15Z"/>
+    <path fill="url(#ridge)" opacity=".7" d="M15 36C29 48 44 79 68 77H15Z"/>
+  </g>
+  <path d="M61.5 9h17v3q0 1.6-1.6 1.6H63.1q-1.6 0-1.6-1.6Z" fill="#131520"/>
+  <circle cx="70" cy="11.5" r=".7" fill="#474b6c"/>
+  <path d="M3 79h134v2c0 2.5-5 3.8-10 3.8H13C8 84.8 3 83.5 3 81Z" fill="url(#base)"/>
+  <rect x="3" y="78.8" width="134" height="2.7" rx=".8" fill="url(#lip)"/>
+  <path d="M59 78.8h22c-.4 1.4-1.7 2.2-3.4 2.2H62.4c-1.7 0-3-.8-3.4-2.2Z" fill="#979eae"/>
+</svg>
